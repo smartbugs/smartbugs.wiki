@@ -1,4 +1,4 @@
-SmartBugs is controlled by configuration files and command line options, listed below in the order of increasing precedence:
+SmartBugs is controlled by configuration files and command line options, listed below in order of increasing precedence:
 * built-in defaults for the settings
 * [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml): config file with site defaults for all settings, overriding the built-in defaults
 * project specific config file specified on the command line (option `-c`), overrides site and built-in defaults
