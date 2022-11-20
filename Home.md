@@ -1,1 +1,3 @@
-Welcome to the smartbugs wiki!
+# SmartBugs
+
+* How to use SmartBugs: the command-line interface
