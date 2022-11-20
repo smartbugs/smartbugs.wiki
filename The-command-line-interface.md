@@ -3,6 +3,7 @@ SmartBugs is controlled by configuration files and command line options, listed 
 * `site_cfg.yaml`: config file with site defaults, overriding the built-in defaults
 * project specific config file specified on the command line (option `-c`), overrides site and built-in defaults
 * command line options
+
 See `site_cfg.yaml` for information on configuration files. Initially, it is empty, showing the built-in defaults as comments.
 
 # Command line options 
