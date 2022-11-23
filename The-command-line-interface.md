@@ -15,9 +15,9 @@ smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--runtime]
 
 ## Input options
 
-### `-c FILE`, `--configureation FILE`: configuration file to process before command line options
+### `-c FILE`, `--configuration FILE`: configuration file to process before command line options
 
-If you need to run SmartBugs several times consistently with the same parameters, put them into a configuraiton file.
+If you need to run SmartBugs several times consistently with the same parameters, put them into a configuration file.
 See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for information on their format.
 
 ### `-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`: tools to use for the analysis
