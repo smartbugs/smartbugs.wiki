@@ -1,25 +1,31 @@
-SmartBugs provides a simple plugin system to easily add new analysis tools, based on Docker images. Tools distributed with SmartBugs normalize the their output, thus simplifying subsequent analysis of results.
+All it takes to add a new analysis tool to SmartBugs is a **Docker image** and a **config file** telling SmartBugs how to interact with it. Optionally, you can also provide a **Python script** that transforms the tool output into a unified format such that you can process the data of all tools in a uniform manner.
 
 ## Adding a new tool
-SmartBugs requires tools to be dockerized. To simplify the presentation, let's assume that we want to add the tool Mythril, version 0.23.5, for which we have a Docker image at [smartbugs/mythril:0.23.5](https://hub.docker.com/repository/docker/smartbugs/mythril). The tool can be added by following the steps described below. 
+
+We illustrate the procedure by adding the tool Mythril, version 0.23.5, for which we have a Docker image at [smartbugs/mythril:0.23.5](https://hub.docker.com/repository/docker/smartbugs/mythril).
 
 ### 1. Create a new directory in `tools`
-To simplify this task, you can simply copy the directory `templates/tools/template` to a new directory in `tools` (for example, `tools/mythril-0.23.5`)
 
+Choose an identifier for the new tool, say `mythril-0.23.5`. This is how SmartBugs will refer to the tool. To simplify the setup, copy the provided template to a directory `mythril-0.23.5` in the `tools` folder of the installation. 
+
+```console
+cp -r templates/tools/template tools/mythril-0.23.5
+```
 ### 2. Edit the file `config.yaml`
-The first step is to configure the tool. You will have to define the following fields:
+
+In `tools/mythril-0.23.5`, modify the file `config.yaml`.
+At a minimum, you have to specify the field `image` and at least one of the sections `solidity`, `bytecode` and `runtime`, depending on whether the tool processes Solidity source code, deployment bytecode, and/or runtime (deployed) code. Each of the general fields applies to all sections, but is overridden by an identically named field within a section.
 
 - `name`: The name of the tool.
 - `version`: The version of the tool provided in the Docker image.
 - `origin`: The URL of the tool (e.g., its GitHub repository). 
 - `info`: A succinct description of the tool.
 - `image`: The name of the Docker image providing the tool.
-- `user`: TODO
-- `bin`: The name of the folder containing the scripts that will start execution of the tool (you can refer to this folder as `$BIN`).
+- `bin`: The name of a folder with scripts that will be available in the Docker container. In the `entrypoint`s below, you can refer to this folder as `$BIN`, to start e.g. a script.
 - `solidity`: Define this field if the tool accepts solidity code as input. You also have to provide two sub-fields:
   - `entrypoint`: The command that executes the tool.
-  - `solc`: TODO
-- `bytecode`: Define this field if the tool accepts bytecode as input. You also have to provide the sub-field:
+  - `solc`: Set this flag (`solc: yes`) if you want SmartBugs to copy a solc compiler matching the contract currently processed into the container, into a folder that you can reference in the `entrypoint`s below as `$BIN`.
+- `bytecode`: Define this field if the tool accepts deployment bytecode as input. You also have to provide the sub-field:
   - `entrypoint`: The command that executes the tool.
 - `runtime`: Define this field if the tool accepts runtime bytecode as input. You also have to provide the sub-field:
   - `entrypoint`: The command that executes the tool.
@@ -32,7 +38,6 @@ version: 0.23.5
 origin: https://github.com/ConsenSys/mythril
 info: Mythril analyses EVM bytecode using symbolic analysis, taint analysis and control flow checking to detect a variety of security vulnerabilities.
 image: smartbugs/mythril:0.23.5
-user: 0
 bin: scripts
 solidity:
     entrypoint: "'$BIN/do_solidity' '$FILENAME' '$TIMEOUT' '$BIN'"
