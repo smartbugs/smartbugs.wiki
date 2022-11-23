@@ -1,3 +1,9 @@
 # SmartBugs
 
-* [How to use SmartBugs: the command line interface](https://github.com/smartbugs/smartbugs/wiki/The-command-line-interface)
+Welcome to the SmartBugs wiki!
+
+This Wiki contains information on how to use and extend SmartBugs.
+
+## Using SmartBugs
+
+* [The command line interface](https://github.com/smartbugs/smartbugs/wiki/The-command-line-interface)
