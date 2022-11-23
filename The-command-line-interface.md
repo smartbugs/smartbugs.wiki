@@ -81,3 +81,19 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 ### `--version`: show the version number and exit
 
 ### `-h`, `--help`: briefly describe all options and exit
+
+## Examples
+
+For example, we can analyse all Solidity files in the folder `dataset/reentrancy` with
+the tool Oyente using the command
+
+```console
+$ ./smartbugs -t oyente -f dataset/reentrancy/*.sol
+```
+
+To analyse a Solidity file with all tools able to handle source
+codes, we might use
+
+```console
+$ ./smartbugs -t all -f dataset/reentrancy/simple_dao.sol
+```
