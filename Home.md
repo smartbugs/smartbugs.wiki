@@ -7,4 +7,5 @@ This Wiki contains information on how to use and extend SmartBugs.
 ## Using SmartBugs
 
 * [The command line interface](https://github.com/smartbugs/smartbugs/wiki/The-command-line-interface)
+* [Using SmartBugs as a Python module](https://github.com/smartbugs/smartbugs/wiki/Using-SmartBugs-as-a-Python-module)
 * [Adding new analysis tools](https://github.com/smartbugs/smartbugs/wiki/Adding-new-analysis-tools)
