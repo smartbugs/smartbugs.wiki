@@ -16,12 +16,11 @@ smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--runtime]
 
 ## Input options
 
-**`-c FILE`, `--configuration FILE`:** configuration file to process before command line options
+**`-c FILE`, `--configuration FILE`** 
+If you need to run SmartBugs several times consistently with the same parameters, put them into a configuration file; see [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example.
+The values specified in `FILE` override the built-in and site defaults, but are overridden by command-line options.
 
-If you need to run SmartBugs several times consistently with the same parameters, put them into a configuration file.
-See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for information on their format.
-
-**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`:** tools to use for the analysis
+**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [`tools` folder]()
 
 **`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** contracts to analyse
 
