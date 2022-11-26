@@ -21,7 +21,13 @@ If you need to run SmartBugs several times consistently with the same parameters
 The values specified in `FILE` override the built-in and site defaults, but are overridden by command-line options.
 See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example of such a file.
 
-**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [`tools` folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing this, these were `all` (alias for all tools), `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.5`), `osiris`, `oyente`, `pakala`, `securify`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`.
+**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [`tools` folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing, these are `all` (alias for all tools), `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.5`), `osiris`, `oyente`, `pakala`, `securify`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`. Each tool offers one or more of the following operation modes:
+
+*solidity mode*: used for files with the extension `.sol`.
+
+*runtime mode* (analysis of *deployed* code): used for files with the extension `.rt.hex`, or for all files with the extension `.hex` if the option `--runtime` is specified.
+
+*bytecode mode* (analysis of *deployment* code): used for files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`.
 
 
 **`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** contracts to analyse
