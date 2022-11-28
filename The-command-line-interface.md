@@ -17,7 +17,7 @@ smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--runtime]
 ## Input options
 
 **`-c FILE`, `--configuration FILE`** 
-If you need to run SmartBugs several times consistently with the same parameters, put them into a configuration file instead of retyping them on the command line.
+If you need to run SmartBugs several times consistently with the same arguments, put them into a configuration file instead of retyping them on the command line.
 The values specified in `FILE` override the built-in and site defaults, but are overridden by command-line options.
 See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example of such a file.
 
