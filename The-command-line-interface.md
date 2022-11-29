@@ -40,7 +40,7 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 `/home/peter/smartbugs:samples/*`: selects all files (`sol` and `hex`) in the folder `/home/peter/smartbugs/samples`. In the output, the files will appear only with the path `samples/...`.
 
-`/home/peter/smartbugs/samples:dataset.txt`: If `dataset.txt` contains the the lines `a.sol` and `b.hex`, then SmartBugs will analyze the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex`.
+`/home/peter/smartbugs/samples:dataset.txt`: If `dataset.txt` contains the lines `a.sol` and `b.hex`, then SmartBugs will analyze the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex`.
 
 
 
