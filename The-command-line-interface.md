@@ -30,13 +30,19 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 *bytecode mode* (analysis of *deployment* code): used for files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`.
 
 
-**`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** specification of the files to analyse. `PATTERN` is either a filename ending with `.txt` or a glob pattern (put the pattern under quotes unless you want your shell to interpret wildcards). `txt` files are supposed to contain a list of files to analyse, one per line. Glob patterns may contain `*` (matching any sequence of characters except path separators), `**` (matching any sequence including path separators), `?` (matching a single character), and `[...]` (matching a single character from the given range). Patterns and `txt` files may be prefixed with a path separated by a colon, see further down for an explanation. From the files listed in `txt` files or selected by the glob patterns, only those with names ending in `.sol` und `.hex` will be taken into account, according to the operation modes described with the `--tools` option. Some examples of glob patterns:
+**`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** specification of the files to analyse. `PATTERN` is either a filename ending with `.txt` or a glob pattern (put the pattern under quotes unless you want your shell to interpret the wildcards). `txt` files are supposed to contain a list of files to analyse, one per line. Glob patterns may contain `*` (matching any sequence of characters except path separators), `**` (matching any sequence including path separators), `?` (matching a single character), and `[...]` (matching a single character from the given range). Patterns and `txt` files may be prefixed with a path separated by a colon, see further down for an explanation. From the files in the `txt` file or selected by the glob patterns, only those with names ending in `.sol` and `.hex` will be taken into account, according to the operation modes described with the `--tools` option. Some examples of glob patterns:
 
 `samples/*`: selects all files (`sol` and `hex`) in the local folder `samples`, but not in its subfolders
 
 `samples/**/*.sol`: select all Solidity files in `samples` and its subdirectories
 
-*Path prefixes separated by a colon:*
+*Path prefixes separated by a colon:* If a pattern is prefixed by a path and a colon, the colon is interpreted as a path separator while searching for files, but in the analysis results, the filenames will be displayed without the prefix. This way, personal information like the home directory or the project structure outside the dataset remains hidden. When prefixing a `txt` file in this way, the prefix will be prepended to each line in the `txt` file (unless the line contains an absolute path). Examples:
+
+`/home/peter/smartbugs:samples/*`: selects all files (`sol` and `hex`) in the folder `/home/peter/smartbugs/samples`. In the output, the files will appear only with the path `samples/...`.
+
+`/home/peter/smartbugs/samples:dataset.txt`: If `dataset.txt` contains the the lines `a.sol` and `b.hex`, then SmartBugs will analyze the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex`.
+
+
 
 **`--runtime`:** treat all `.hex` files as runtime bytecode; see the operation modes in the description of the `--tools` option above.
 
