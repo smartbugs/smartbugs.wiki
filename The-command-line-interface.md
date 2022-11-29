@@ -38,13 +38,11 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 *Path prefixes separated by a colon:* If a pattern is prefixed by a path and a colon, the colon is interpreted as a path separator while searching for files, but in the analysis results, the filenames will be displayed without the prefix. This way, personal information like the home directory or the project structure outside the dataset remains hidden. When prefixing a `txt` file in this way, the prefix will be prepended to each line in the `txt` file (unless the line contains an absolute path). Examples:
 
-`/home/peter/smartbugs:samples/*`: selects all files (`sol` and `hex`) in the folder `/home/peter/smartbugs/samples`. In the output, the files will appear only with the path `samples/...`.
+`/home/peter/smartbugs:samples/*`: selects all files (`sol` and `hex`) in the folder `/home/peter/smartbugs/samples`. In the output, the files will appear with the path `samples/...` only.
 
 `/home/peter/smartbugs/samples:dataset.txt`: If `dataset.txt` contains the lines `a.sol` and `b.hex`, then SmartBugs will analyze the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex`.
 
-
-
-**`--runtime`:** treat all `.hex` files as runtime bytecode; see the operation modes in the description of the `--tools` option above.
+**`--runtime`:** treat all `.hex` files as runtime bytecode; see the discussion of operation modes with the `--tools` option above.
 
 ## Execution options
 
