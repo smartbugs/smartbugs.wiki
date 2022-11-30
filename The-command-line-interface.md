@@ -23,11 +23,11 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 **`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing, these are `all` (alias for all tools), `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.5`), `osiris`, `oyente`, `pakala`, `securify`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`. Each tool offers one or more of the following operation modes:
 
-*solidity mode*: used for files with the extension `.sol`.
+*solidity mode* for analysing source files written in the Solidity language. Applies to files with the extension `.sol`.
 
-*runtime mode* (analysis of *deployed* code): used for files with the extension `.rt.hex`, or for all files with the extension `.hex` if you specify the option `--runtime`.
+*runtime mode* for analysing the bytecode stored on the chain. Applies to files with the extension `.rt.hex`, or to all files with the extension `.hex` if you specify the option `--runtime`.
 
-*bytecode mode* (analysis of *deployment* code): used for files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`.
+*bytecode mode* for analysing the bytecode used to deploy code to the chain. Applies to files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`.
 
 
 **`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** specification of the files to analyse. `PATTERN` is either a filename ending with `.txt` or a glob pattern (put the pattern under quotes unless you want your shell to interpret the wildcards). `txt` files are supposed to contain a list of files to analyse, one per line. Glob patterns may contain `*` (matching any sequence of characters except path separators), `**` (matching any sequence including path separators), `?` (matching a single character), and `[...]` (matching a single character from the given range). Patterns and `txt` files may be prefixed with a path separated by a colon, see further down for an explanation. From the files in the `txt` file or selected by the glob patterns, only those with names ending in `.sol` and `.hex` will be taken into account, according to the operation modes described with the `--tools` option. Some examples of glob patterns:
