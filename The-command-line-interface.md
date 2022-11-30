@@ -50,9 +50,9 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 **`--timeout N`:** timeout for each task in seconds, no default.
 
-**`--cpu-quota N`:** cpu quota for docker containers, no default. `N` is a positive integer, with `100000` corresponding to a single CPU, `150000` to 1.5 CPUs etc. See the [cpu-quota option of Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
+**`--cpu-quota N`:** cpu quota for docker containers, no default. `N` is a positive integer, with `100000` corresponding to a single CPU, `150000` to 1.5 CPUs etc. See the ['cpu-quota' option when running Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
 
-**`--mem-limit MEM`:** memory limit for docker containers, no default. `MEM` is a positive integer followed by `k` (kilobytes), `m` (megabytes) or `g` (gigabytes).  See the [memory option of Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
+**`--mem-limit MEM`:** memory limit for docker containers, no default. `MEM` is a positive integer followed by `k` (kilobytes), `m` (megabytes) or `g` (gigabytes).  See the ['memory' option when running Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
 
 
 ## Output options
