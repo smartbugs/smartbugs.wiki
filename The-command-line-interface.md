@@ -46,9 +46,11 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 ## Execution options
 
-**`--runid ID`:** string identifying the run
+**`--runid ID`:** `ID` is a string identifying the run and may be used for the construction of paths and filenames (like in the `--results` option below), in order to separate the output of different runs. Identical ids for several runs are useful when continuing an interrupted run. The default is `${YEAR}${MONTH}${DAY}_${HOUR}${MIN}`, with the variables being replaced by the date and time of the run; hence, the default results in ids like `20221102_1600` that differ for runs started at least one second apart. Further variables to use are `$SEC` (seconds), `$ZONE` (time zone), `$PID` (process id), `$HOME` (home dir of current user), `$SBVERSION` (SmartBugs version), `$SBHOME` (directory of SmartBugs installation). Path separators (`/` for Unix/Linux) in the run id will result in additional directories. Examples:
 
- [default: ${YEAR}${MONTH}${DAY}_${HOUR}${MIN}]
+`${YEAR}${MONTH}${DAY}/${HOUR}${MIN}` behaves similar to the default, except that it introduces a separate directory level for the date.
+
+`test` 
 
 **`--overwrite`:** delete old result and rerun the analysis
 
