@@ -10,7 +10,7 @@ The values finally effective are determined as follows, in order of increasing p
 ```
 smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--runtime]
           [--processes N] [--timeout N] [--cpu-quota N] [--mem-limit MEM]
-          [--runid ID] [--results DIR] [--logfile FILE] [--overwrite] [--json] [--sarif] [--quiet] 
+          [--runid ID] [--results DIR] [--log FILE] [--overwrite] [--json] [--sarif] [--quiet] 
           [--version] [-h]
 ```
 
@@ -23,11 +23,11 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 **`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing, these are `all` (alias for all tools), `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.5`), `osiris`, `oyente`, `pakala`, `securify`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`. Each tool offers one or more of the following operation modes:
 
-*solidity mode* for analysing source files written in the Solidity language. Applies to files with the extension `.sol`.
+*solidity mode* for analysing source files written in the Solidity language. Triggered by files with the extension `.sol`.
 
-*runtime mode* for analysing the bytecode stored on the chain. Applies to files with the extension `.rt.hex`, or to all files with the extension `.hex` if you specify the option `--runtime`.
+*runtime mode* for analysing the bytecode stored on the chain. Triggered by files with the extension `.rt.hex`, or by files with the extension `.hex` if the option `--runtime` has been specified. Hex files have to contain a single line with an even number of hex digits (lower or upper case).
 
-*bytecode mode* for analysing the bytecode used to deploy code to the chain. Applies to files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`.
+*bytecode mode* for starting the analysis from the bytecode used to deploy the contract to the chain. Triggered by files with the extension `.hex` that do not trigger runtime mode. In other words, this mode is only used if `--runtime` is not specified and if the filename ends with `.hex` but not `.rt.hex`. Hex files have to contain a single line with an even number of hex digits (lower or upper case).
 
 
 **`-f PATTERN [PATTERN ...]`, `--files PATTERN [PATTERN ...]`:** specification of the files to analyse. `PATTERN` is either a filename ending with `.txt` or a glob pattern (put the pattern under quotes unless you want your shell to interpret the wildcards). `txt` files are supposed to contain a list of files to analyse, one per line. Glob patterns may contain `*` (matching any sequence of characters except path separators), `**` (matching any sequence including path separators), `?` (matching a single character), and `[...]` (matching a single character from the given range). Patterns and `txt` files may be prefixed with a path separated by a colon, see further down for an explanation. From the files in the `txt` file or selected by the glob patterns, only those with names ending in `.sol` and `.hex` will be taken into account, according to the operation modes described with the `--tools` option. Some examples of glob patterns:
@@ -59,15 +59,17 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 **`--runid ID`:** `ID` is a string identifying the run, and can be accessed as `${RUNID}` in the paths for the results (see the options `--results` and `--logfile` below). Its main purpose is to separate the output of different runs. Using the same id for several runs may be useful when continuing the analysis after an interruption. The default id is `${YEAR}${MONTH}${DAY}_${HOUR}${MIN}`, with the variables replaced by the date and time of the run; hence, the default ids look like `20221102_1600` and differ for runs started at least one second apart. Further variables that may be used are `$SEC` (seconds), `$ZONE` (time zone), `$PID` (process id), `$HOME` (path to home directory of current user), `$SBVERSION` (SmartBugs version), and `$SBHOME` (directory of SmartBugs installation). Path separators (`/` for Unix/Linux) in the run id will result in additional directories. E.g., `${YEAR}${MONTH}${DAY}/${HOUR}${MIN}` is similar to the default, except that it introduces a separate directory level for the date. Enclose `ID` in single quotes to prevent the shell from interpreting the variables.
 
-**`--results DIR`:**  `DIR` is a string specifying the output folders for the results (default: `results/${TOOL}/${RUNID}/${FILENAME}`). In addition to the variables described with the `--runid` option above, `DIR` may contain `$RUNID` (holding the run id), `$TOOL` (tool identifier like in the `--tools` option), `$MODE` (operation mode `solidity`, `bytecode`, or `runtime`), `$ABSDIR` (absolute path of the directory containing the file analysed), `$RELDIR` (relative path of the directory containing the file analysed), `$FILENAME` (name of file analysed), `$FILEBASE` (name of file analysed, without extension) and `$FILEEXT` (extension of the file analysed, i.e., `sol` or `hex`). Use braces to delimit the name of variables; otherwise any letters, digits and underscores following the name will be considered part of the name. Enclose `DIR` in single quotes to prevent the shell from interpreting the variables. SmartBugs will disambiguate result directories: If the specification leads to the same result directory for several input files, SmartBugs issues a warning and appends `_N` for some appropriate number `N`. Examples:
+**`--results DIR`:**  `DIR` is a string specifying the output folders for the results (default: `results/${TOOL}/${RUNID}/${FILENAME}`). In addition to the variables described with the `--runid` option above, `DIR` may contain `$RUNID` (holding the run id), `$TOOL` (tool identifier like in the `--tools` option), `$MODE` (operation mode `solidity`, `bytecode`, or `runtime`), `$ABSDIR` (absolute path of the directory containing the file analysed), `$RELDIR` (relative path of the directory containing the file analysed), `$FILENAME` (name of file analysed), `$FILEBASE` (name of file analysed, without extension) and `$FILEEXT` (extension of the file analysed, i.e., `sol` or `hex`). Use braces to delimit the name of variables; otherwise any letters, digits and underscores following the name will be considered part of the name. Enclose `DIR` in single quotes to prevent the shell from interpreting the variables. SmartBugs disambiguates result directories: If the specification leads to the same results directory for several input files, SmartBugs issues a warning and appends `_N` for some appropriate number `N`. Examples:
 
-`results/$TOOL/$RUNID/$FILENAME`: The results will be put into a local folder `results`, organized first by tool, then by run, and finally by the name of the analysed file.
+`results/$TOOL/$RUNID/$FILENAME`: The results will be put into a local folder `results`, organized first by tool, then by run, and finally by the name of the analysed file. This is the default.
 
-`results/$RELDIR/$FILENAME/
+`results/$RELDIR/$FILENAME/$RUNID/$TOOL`: In the local folder `results`, the directory structure of the input files will be mirrored, with a directory for every input file. In it, there will be a folder for every run, with the results separated by tool.
 
-**`--logfile FILE`:** file for log messages, default: `results/logs/${RUNID}.log`
+`$ABSDIR/$RUNID/$FILENAME/$TOOL`: The analysis results will be placed into the folder of the input file, organized by run, filename, and tool.
 
-**`--overwrite`:** overwrite the results of a previous analysis. Without this option, SmartBugs skips a task if the destination folder is already occupied by results. With this option, the results will be erased and the task re-executed. Note that this only applies to analysis results of an identical task. SmartBugs never deletes results pertaining to another contract or generated by a different tool (or by the same tool in a different mode of operation).
+**`--log FILE`:** file for log messages, default: `results/logs/${RUNID}.log`
+
+**`--overwrite`:** overwrite the results of a previous analysis. Normally, SmartBugs skips a task if the destination folder is already occupied by results, and appends its messages to the logfile, it it already exists. With this option, the results will be erased and the task re-executed, and any existing log file will be overwritten. Note that this only applies to analysis results of an identical task. SmartBugs never deletes results pertaining to another contract or generated by a different tool (or by the same tool in a different mode of operation).
 
 **`--json`:** parse output and write it to result.json (default: no parsing, no `json` file)
 
