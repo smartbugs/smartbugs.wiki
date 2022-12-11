@@ -15,3 +15,4 @@ if __name__ == "__main__":
         print(f"Something didn't work: {e}")
 
 ```
+The line `if __name__ == "__main__":` is essential. SmartBugs sets up a multi-processing context, which means that any global code will be executed multiple times, once for each process. The line ensures that the code beneath it is executed only once, when the script is called as the main script. In the same vein, avoid complex initialisations of global variables or modules, as this code will also be executed multiple times.
