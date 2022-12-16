@@ -6,11 +6,15 @@ The following steps are for Powershell and worked under Windows 10:
 
  1. Run the following Powershell command to allow execution:
 
-```Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser```
+```
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
 
  2. Clone the smartbugs repository:
 
-```git clone https://github.com/smartbugs/smartbugs.git```
+```
+git clone https://github.com/smartbugs/smartbugs.git
+```
 
  3. Create a new virtual environment called `venv` inside the cloned repository:
 
@@ -21,12 +25,18 @@ python -m venv venv
 
  4. Activate the new virtual environment:
 
-```.\venv\Scripts\Activate.ps1```
+```
+.\venv\Scripts\Activate.ps1
+```
 
  5. Install Python dependencies:
 
-```pip install wheel; pip install pyyaml colorama requests semantic_version docker py-cpuinfo```
+```
+pip install wheel; pip install pyyaml colorama requests semantic_version docker py-cpuinfo
+```
 
  6. Run SmartBugs (here, we run the tool `conkas` on the contract `samples/simple_dao.sol`): 
 
-```python -m sb -t conkas -f samples/simple_dao.sol```
+```
+python -m sb -t conkas -f samples/simple_dao.sol
+```
