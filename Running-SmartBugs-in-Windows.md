@@ -12,9 +12,12 @@ The following steps are for Powershell and worked under Windows 10:
 
 ```git clone https://github.com/smartbugs/smartbugs.git```
 
- 3. Create a new virtual environment called `venv`:
+ 3. Create a new virtual environment called `venv` inside the cloned repository:
 
-```python -m venv venv```
+```
+cd smartbugs
+python -m venv venv
+```
 
  4. Activate the new virtual environment:
 
