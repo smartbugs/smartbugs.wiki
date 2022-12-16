@@ -40,3 +40,12 @@ pip install wheel; pip install pyyaml colorama requests semantic_version docker 
 ```
 python -m sb -t conkas -f samples/simple_dao.sol
 ```
+
+
+<br /><br />
+
+Note: if at any point you want to revert the execution policy set in Step 1, you can run the following command.
+
+```
+Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser
+```
