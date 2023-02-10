@@ -8,7 +8,7 @@ The values finally effective are determined as follows, in order of increasing p
 # Command line options 
 
 ```
-smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--runtime]
+smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--single] [--runtime]
           [--processes N] [--timeout N] [--cpu-quota N] [--mem-limit MEM]
           [--runid ID] [--results DIR] [--log FILE] [--overwrite] [--json] [--sarif] [--quiet] 
           [--version] [-h]
@@ -21,9 +21,9 @@ If you need to run SmartBugs several times consistently with the same arguments,
 The values specified in `FILE` override the built-in and site defaults, but are overridden by command-line options.
 See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example of such a file.
 
-**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing, these are `all` (alias for all tools), `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.5`), `osiris`, `oyente`, `pakala`, `securify`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`. Each tool offers one or more of the following operation modes:
+**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. At the time of writing, these are `all` (alias for all tools), `confuzzius`, `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.15`), `osiris`, `oyente`, `pakala`, `securify`, `sfuzz`, `slither`, `smartcheck`, `solhint`, `teether`, and `vandal`. Each tool offers one or more of the following operation modes:
 
-*solidity mode* for analysing source files written in the Solidity language. Triggered by files with the extension `.sol`.
+*Solidity mode* for analysing source files written in the Solidity language. Triggered by files with the extension `.sol`.
 
 *runtime mode* for analysing the bytecode stored on the chain. Triggered by files with the extension `.rt.hex`, or by files with the extension `.hex` if the option `--runtime` has been specified. Hex files have to contain a single line with an even number of hex digits (lower or upper case).
 
@@ -41,6 +41,8 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 `/home/peter/smartbugs:samples/*`: selects all files (`sol` and `hex`) in the folder `/home/peter/smartbugs/samples`. In the output, the files will appear with the path `samples/...` only.
 
 `/home/peter/smartbugs/samples:/tmp/dataset.txt`: If `/tmp/dataset.txt` contains the lines `a.sol` and `b.hex`, then SmartBugs will analyse the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex` (as listed in `/tmp/dataset.txt`).
+
+**`--single`:** When in Solidity mode, analyse only the main contract. The main contract is determined by looking for a contract named like the Solidity file. E.g., for a file `BecToken.sol`, the main contract is `BecToken`. If there is no such contract in the file, or if the option `--single` has not been specified, or if the tool does not support the analysis of single contracts, all contracts in the Solidity files will be analysed.
 
 **`--runtime`:** treat all `.hex` files as runtime bytecode; see the discussion of operation modes with the `--tools` option above.
 
