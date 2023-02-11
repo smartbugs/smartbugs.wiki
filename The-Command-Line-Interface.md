@@ -8,7 +8,7 @@ The values finally effective are determined as follows, in order of increasing p
 # Command line options 
 
 ```
-smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--single] [--runtime]
+smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--main] [--runtime]
           [--processes N] [--timeout N] [--cpu-quota N] [--mem-limit MEM]
           [--runid ID] [--results DIR] [--log FILE] [--overwrite] [--json] [--sarif] [--quiet] 
           [--version] [-h]
@@ -42,7 +42,7 @@ See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg
 
 `/home/peter/smartbugs/samples:/tmp/dataset.txt`: If `/tmp/dataset.txt` contains the lines `a.sol` and `b.hex`, then SmartBugs will analyse the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex` (as listed in `/tmp/dataset.txt`).
 
-**`--single`:** When in Solidity mode, analyse only the main contract. The main contract is determined by looking for a contract named like the Solidity file. E.g., for a file `BecToken.sol`, the main contract is `BecToken`. If there is no such contract in the file, or if the option `--single` has not been specified, or if the tool does not support the analysis of single contracts, all contracts in the Solidity files will be analysed. The following tools support this option: `confuzzius`, `maian`, `oyente`, `mythril`
+**`--main`:** When in Solidity mode, analyse only the main contract. The main contract is determined by the name of the Solidity file. E.g., the main contract of a file `BecToken.sol` is `BecToken`. If there is no such contract, SmartBugs will give an error. Without the option `--main`, or if the tool does not support the analysis of single contracts, all contracts in the Solidity files will be analysed. The following tools support this option: `confuzzius`, `honeybadger`, `maian`, `oyente`, `mythril`, `sfuzz`
 
 **`--runtime`:** treat all `.hex` files as runtime bytecode; see the discussion of operation modes with the `--tools` option above.
 
