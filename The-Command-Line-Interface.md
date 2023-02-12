@@ -54,7 +54,7 @@ Each tool offers one or more of the following operation modes:
 
 **`--processes N`:** number of processes to run in parallel (default: one).
 
-**`--timeout N`:** timeout for each task in seconds, no default.
+**`--timeout N`:** timeout for each task in seconds, no default. If no timeout is specified, SmartBugs waits for the tools to finish by themselves. Some have builtin timeouts, some run until completion.
 
 **`--cpu-quota N`:** cpu quota for docker containers, no default. `N` is a positive integer, with `100000` corresponding to a single CPU, `150000` to 1.5 CPUs etc. See the ['cpu-quota' option when running Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
 
