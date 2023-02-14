@@ -46,7 +46,7 @@ Each tool offers one or more of the following operation modes:
 
 `/home/peter/smartbugs/samples:/tmp/dataset.sbd`: If `/tmp/dataset.sbd` contains the lines `a.sol` and `b.hex`, then SmartBugs will analyse the files `/home/peter/smartbugs/samples/a.sol` and `/home/peter/smartbugs/samples/b.hex`, but will display them in the output just as `a.sol` and `b.hex` (as listed in `/tmp/dataset.sbd`).
 
-**`--main`:** When in Solidity mode, analyse only the main contract. The main contract is determined by the name of the Solidity file. E.g., the main contract of a file `BecToken.sol` is `BecToken`. If there is no such contract, SmartBugs will give an error. Without the option `--main`, or if the tool does not support the analysis of single contracts, all contracts in the Solidity file will be analysed. The following tools support the option: `confuzzius`, `honeybadger`, `maian`, `mythril`, `oyente`, `osiris`, `sfuzz`
+**`--main`:** When in Solidity mode, analyse only the main contract. The main contract is determined by the name of the Solidity file. E.g., the main contract of a file `BecToken.sol` is `BecToken`. If there is no such contract, SmartBugs will give an error. Without the option `--main`, or if the tool does not support the analysis of single contracts, all contracts in the Solidity file will be analysed. The following tools support the option: `confuzzius`, `conkas`, `honeybadger`, `maian`, `mythril`, `osiris`, `oyente`, `sfuzz`.
 
 **`--runtime`:** treat all `.hex` files as runtime bytecode; see the discussion of operation modes with the `--tools` option above.
 
