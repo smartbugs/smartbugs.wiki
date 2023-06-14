@@ -1,6 +1,6 @@
 SmartBugs is controlled by settings that can be provided in configuration files and on the command line.
 The values finally effective are determined as follows, in order of increasing precedence:
-* built-in defaults; see the values commented out in [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) or in the source file [`sb.settings.__init__`](https://github.com/smartbugs/smartbugs/blob/6f7b299fcd2ba75e4d27d4b88941d78b4ed91b7e/sb/settings.py#L11-L26)
+* built-in defaults; see the values commented out in [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) or in the source file [`sb.settings.__init__`](https://github.com/smartbugs/smartbugs/blob/master/sb/settings.py#L11-L26)
 * [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml): config file with site defaults for all settings, overriding the built-in defaults
 * project specific config file specified on the command line (option `-c`), overrides site and built-in defaults; see [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) for an example of such a file.
 * command line options as described below
