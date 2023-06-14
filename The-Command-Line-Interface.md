@@ -1,8 +1,8 @@
 SmartBugs is controlled by settings that can be provided in configuration files and on the command line.
 The values finally effective are determined as follows, in order of increasing precedence:
-* built-in defaults; see the values commented out in [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) or in the source file [`sb.settings.__init__`](https://github.com/smartbugs/smartbugs/blob/6f7b299fcd2ba75e4d27d4b88941d78b4ed91b7e/sb/settings.py#L11-L26)
-* [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml): config file with site defaults for all settings, overriding the built-in defaults
-* project specific config file specified on the command line (option `-c`), overrides site and built-in defaults; see [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example of such a file.
+* built-in defaults; see the values commented out in [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) or in the source file [`sb.settings.__init__`](https://github.com/smartbugs/smartbugs/blob/6f7b299fcd2ba75e4d27d4b88941d78b4ed91b7e/sb/settings.py#L11-L26)
+* [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml): config file with site defaults for all settings, overriding the built-in defaults
+* project specific config file specified on the command line (option `-c`), overrides site and built-in defaults; see [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) for an example of such a file.
 * command line options as described below
 
 # Command line options 
@@ -19,9 +19,9 @@ smartbugs [-c FILE] [-t TOOL [TOOL ...]] [-f PATTERN [PATTERN ...]] [--main] [--
 **`-c FILE`, `--configuration FILE`** 
 If you need to run SmartBugs several times consistently with the same arguments, put them into a configuration file instead of retyping them on the command line.
 The values specified in `FILE` override the built-in and site defaults, but are overridden by command-line options.
-See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/sb2.0/site_cfg.yaml) for an example of such a file.
+See [`site_cfg.yaml`](https://github.com/smartbugs/smartbugs/blob/master/site_cfg.yaml) for an example of such a file.
 
-**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/sb2.0/tools) that contain a file `config.yaml`. These are:
+**`-t TOOL [TOOL ...]`, `--tools TOOL [TOOL ...]`** Tools to use for the analysis. The values admissible for `TOOL` are the names of all sub-directories in the [tools folder](https://github.com/smartbugs/smartbugs/tree/master/tools) that contain a file `config.yaml`. These are:
 
 `all` (alias for all tools in their latest version), `confuzzius`, `conkas`, `ethainter`, `ethor`, `honeybadger`, `madmax`, `maian`, `manticore` (alias for `manticore-0.3.7`), `mythril` (alias for `mythril-0.23.15`), `mythril-0.23.5`, `osiris`, `oyente`, `pakala`, `securify`, `sfuzz`, `slither`, `smartcheck`, `solhint` (alias for `solhint-3.3.8`), `solhint-2.1.0`, `teether`, and `vandal`.
 
