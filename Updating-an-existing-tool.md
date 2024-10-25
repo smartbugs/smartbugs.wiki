@@ -1,5 +1,3 @@
-# How to update an existing tool
-
 As a running example, we update Slither 0.10.0 (as specified in `tools/slither-0.10.0`) to version 0.10.4.
  
 1. Find or create an appropriate Docker image, like `trailofbits/eth-security-toolbox` on `hub.docker.com` for the tool Slither.
