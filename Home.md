@@ -13,4 +13,4 @@ This Wiki contains information on how to use and extend SmartBugs.
 ## Extending SmartBugs
 
 * [Adding new analysis tools](https://github.com/smartbugs/smartbugs/wiki/Adding-new-analysis-tools)
-* [Updating an existing tool]
+* [Updating an existing tool](https://github.com/smartbugs/smartbugs/wiki/Updating-an-existing-tool)
