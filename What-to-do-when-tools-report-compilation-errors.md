@@ -2,7 +2,7 @@ A recurring problem with Solidity programs is the selection of an appropriate So
 
 - Occasionally, programmers get the specification wrong. Typical errors are to specify `>=0.x.y` or `^0.x.0` when actually `^0.x.y` or just `0.x.y` are intended, where `0.x.y` is the version used for developing the contract.
 
-- According to semantic versioning,`0.x.*` versions should be upwards compatible, meaning e.g. that a program written for `0.6.6` also compiles with `0.6.12`. Unfortunately, the Solidity compiler does not strictly adhere to this rule. As an example, solc `0.6.12` may refuse to compile a program that was fine for `0.6.6` (think of multiple license specifications in the comments).
+- According to semantic versioning,`0.x.*` versions should be upwards compatible, meaning e.g. that a program written for `0.6.6` should also compile with `0.6.12`. Unfortunately, the Solidity compiler does not strictly adhere to this rule. As an example, solc `0.6.12` may refuse to compile a program that was fine for `0.6.6` (think of multiple license specifications in the comments).
 
   (Note that semantic versioning handles `0.x.y` differently from `x.y.z`, for x>0. In both cases, upwards compatibility should be maintained for versions with the same x, even though x occurs in different positions.) 
 
