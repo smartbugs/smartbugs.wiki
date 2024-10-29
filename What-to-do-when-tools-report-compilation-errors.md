@@ -1,4 +1,4 @@
-A recurring problem with Solidity programs is the selection of an appropriate Solidity compiler. Picking the wrong version may lead to compilation errors or to a different program behavior. For a while now (since version 0.4.x?) the programmer is expected to specify the admissible compiler versions with the `pragma solidity` directive. However, in the context of SmartBugs some issues remain.
+A recurring problem with Solidity programs is the selection of an appropriate Solidity compiler. Picking the wrong version may lead to compilation errors or to unexpected program behavior. For a while now (since version 0.4.x?) the programmer is expected to specify the admissible compiler versions with the `pragma solidity` directive. However, in the context of SmartBugs some issues remain.
 
 - Occasionally, programmers get the specification wrong. Typical errors are to specify `>=0.x.y` or `^0.x.0` when actually `^0.x.y` or just `0.x.y` are intended, where `0.x.y` is the version used for developing the contract.
 
