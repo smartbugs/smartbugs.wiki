@@ -62,4 +62,4 @@ The option `--main` ensures that in the source code, only the contract named `De
 
 ## Credits
 
-This note is the result of [issue 194](https://github.com/smartbugs/smartbugs/issues/194) raised by [JerryPW](https://github.com/JerryPW), who also provided the sample contract.
+This note is the result of [issue 194](https://github.com/smartbugs/smartbugs/issues/194) raised by [JerryPW](https://github.com/JerryPW), who also provided the link to the sample contract `DemaxPair.sol`.
