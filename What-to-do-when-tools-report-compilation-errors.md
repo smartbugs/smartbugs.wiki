@@ -12,7 +12,7 @@ A recurring problem with Solidity programs is the selection of an appropriate So
 
 ## How SmartBugs handles compiler versions
 
-When assembling the analysis tasks, SmartBugs inspects the source code and picks the first `pragma solidity` directive that does not occur as a comment or in a string. The prefix `>=0` is rewritten to `^0`. Then the highest solc version matching the directive for the Linux platform is downloaded (using a cache to avoid multiple downloads of the same version). The rationale for selecting the highest admissible version is to avoid problems with specifications like `^0.x.0`, where the contract was actually tested with a version `0.x.y`, for y>0. A compiler for Linux is downloaded even if SmartBugs runs under Windows or macOS, as the compiler is used inside the Docker containers, which run under Linux.
+When assembling the analysis tasks, SmartBugs inspects the source code and picks the first `pragma solidity` directive that does not occur as a comment or in a string. The prefix `>=0` is rewritten to `^0`. Then the highest solc version matching the directive is downloaded for the Linux platform (using a cache to avoid multiple downloads of the same version). The rationale for selecting the highest admissible version is to avoid problems with specifications like `^0.x.0`, where the contract was actually tested with a version `0.x.y` with y>0. A compiler for Linux is downloaded even if SmartBugs runs under Windows or macOS, as the compiler is used inside the Docker containers, which run under Linux.
 
 ## Tip 1: Make sure the source code specifies the correct solc version near the beginning
 
