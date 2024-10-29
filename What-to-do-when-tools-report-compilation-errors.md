@@ -46,7 +46,7 @@ Under Linux/Unix, you can generate the bytecodes from the source by first instal
 ```console
 $ solc --version
 solc, the solidity compiler commandline interface
-Version: 0.8.24+commit.e11b9ed9.Linux.g++
+Version: 0.6.6+commit.6c089d02.Linux.g++
 $ F=DemaxPair.sol
 $ C=DemaxPair
 $ solc --bin ${F} | awk 's==2{print;s=0}/=== '"$F"':'"$C"' ===/{s+=1}/Binary/&&s==1{s+=1}' > ${F/.sol/.hex}
