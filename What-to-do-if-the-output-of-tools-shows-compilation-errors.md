@@ -1,6 +1,6 @@
 A recurring problem with Solidity programs is the selection of a suitable solc version. Picking the wrong one may lead to compilation errors or to a different program behavior. For a while now (since version 0.4.x?) the programmer is expected to specify the admissible compiler versions with the `pragma solidity` directive. However, in the context of SmartBugs some issues remain.
 
-- Occasionally, programmers get the specification wrong. Typical errors are to specify `>=0.x.y` or `^0.x.0` when actually intending `^0.x.y` or just `0.x.y`, where `0.x.y` is the version used for developing the contract.
+- Occasionally, programmers get the specification wrong. Typical errors are to specify `>=0.x.y` or `^0.x.0` when actually `^0.x.y` or just `0.x.y` are intended, where `0.x.y` is the version used for developing the contract.
 
 - According to semantic versioning,`0.x.*` versions should be upwards compatible, meaning e.g. that a program written for `0.6.6` also compiles with `0.6.12`. Unfortunately, the Solidity compiler does not strictly adhere to this rule. As an example, solc `0.6.12` may refuse to compile a program that was fine for `0.6.6` (think of multiple license specifications in the comments).
 
