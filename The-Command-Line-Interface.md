@@ -62,6 +62,7 @@ Put quotes around `PATTERN`, otherwise your shell may interpret the wildcards an
 
 **`--mem-limit MEM`:** memory limit for docker containers, no default. `MEM` is a positive integer followed by `k` (kilobytes), `m` (megabytes) or `g` (gigabytes).  See the ['memory' option when running Docker containers](https://docs.docker.com/config/containers/resource_constraints/) for more information.
 
+**`--continue-on-errors`:** SmartBugs proceeds in two phases. In the first, it assembles tasks (each consisting of a single tool and a single file to analyse). In the second, the tasks are actually executed (the tool is run on the file). SmartBugs always completes the first phase, to report as many errors in one sweep as possible, like missing Solidity pragmas. Normally, errors in the first phase prevent SmartBugs from entering the second phase, to allow you to fix the errors. With the flag `--continue-on-errors` specified, SmartBugs reports the errors but continues with the second phase, skipping faulty tasks.
 
 ## Output options
 
