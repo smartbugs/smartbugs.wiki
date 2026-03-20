@@ -95,5 +95,5 @@ Put quotes around `PATTERN`, otherwise your shell may interpret the wildcards an
 
 **`-h`, `--help`:** briefly describe all options and exit
 
-**--debug:** write debug information to stdout
+**`--debug`:** write debug information to stdout
 
