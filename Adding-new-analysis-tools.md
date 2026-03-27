@@ -21,7 +21,7 @@ At a minimum, you have to specify the field `image` and at least one of the sect
 - `origin`: The URL of the tool (e.g., its GitHub repository). 
 - `info`: A succinct description of the tool.
 - `image`: The name of the Docker image providing the tool.
-- `network`: A string handed over to the docker container as the value of the option `--network`. SmartBugs' default is the string "none", which isolates the tool from the network. Use "bridge" if the tool needs a connection to the internet (but be aware of the risk that the tool might transmit the file it analyses).
+- `network`: A string handed over to the docker container as the value of the option `--network`. There is no default, so the docker default `bridge` applies, which means that the image has access to the host's network. Ideally, use `network: none` to isolate the tool from any network, and release it only if the tool doesn't work properly. Allowing access to the internet has two disadvantages: (1) there is a security risk, as the tool may transmit information about the files it analyses, and (2) during a bulk analysis, the tool may cause excessive network traffic, as every task starts a new container.
 - `bin`: The name of a folder with scripts that will be available in the Docker container. In the `entrypoint`s below, you can refer to this folder as `$BIN`, to start e.g. a script.
 - `solidity`: Define this field if the tool accepts solidity code as input. You also have to provide two sub-fields:
   - `entrypoint`: The command that executes the tool.
