@@ -22,6 +22,8 @@ At a minimum, you have to specify the field `image` and at least one of the sect
 - `info`: A succinct description of the tool.
 - `image`: The name of the Docker image providing the tool.
 - `network`: A string handed over to the docker container as the value of the option `--network`. The default is the string `"none"`, which means that the docker container runs isolated from any external network, only with the loopback device enabled. If this doesn't work for some reason, try `network: bridge`, which connects the container to the host's network. Granting the container network access has two disadvantages: (1) there is a security risk, as the tool may transmit information about the files it analyses, and (2) during a bulk analysis, the tool may cause excessive network traffic, as every task starts a new container. Among the reasons, why a container may want to reach the internet, are: (1) checking whether a newer version of the tool is available (can be deactivated for most tools), (2) the tool wants to download an appropriate Solidity compiler (can be avoided in most cases with the `solc` option below).
+- `env`: A string listing environment variables, separated by space or comma, that will be available within the Docker container. Use is for configuration details that should be adaptable for every SmartBugs run, instead of being hard-wired in `config.yaml` or the Docker container. The environment will be logged as part of the `docker run` command in the result json. For secret values (such as API keys), use `envsecret` below.
+- `envsecret`: Like `env`, except that for the variables listed here, the values will be replaced by strings of the form `secret_HHHH`, where `HHHH` are four hex digits derived from the SHA256 hash of the value. `HHHH` still allows you to reconstruct the original value during the run provided you know it is from a small candidate set (use `sb.utils.hide` to map candidates to `secret_HHHH` strings), but does not allow for a reconstruction without knowing the set. If an environment variables is listed in both, `env` and `envsecret`, the latter takes precedence.
 - `bin`: The name of a folder with scripts that will be available in the Docker container. In the `entrypoint`s below, you can refer to this folder as `$BIN`, to start e.g. a script.
 - `solidity`: Define this field if the tool accepts solidity code as input. You also have to provide two sub-fields:
   - `entrypoint`: The command that executes the tool.
@@ -35,7 +37,7 @@ Here's an example of a `config.yaml` file:
 
 ```yaml
 name: Mythril
-version: 0.23.5
+version: "0.23.5"
 origin: https://github.com/ConsenSys/mythril
 info: Mythril analyses EVM bytecode using symbolic analysis, taint analysis and control flow checking to detect a variety of security vulnerabilities.
 image: smartbugs/mythril:0.23.5
@@ -48,6 +50,9 @@ bytecode:
 runtime:
     entrypoint: "'$BIN/do_runtime' '$FILENAME' '$TIMEOUT'"
 ```
+
+For an example of the usage of `env` and `envsecret`, see `tools/gptscan/config.yaml`.
+
 
 ### 3. Provide scripts that execute the tool
 The final step is to provide scripts that execute the tool within the Docker image, as configured in the file `config.yaml` (in the `entrypoint` fields). To simplify the task, you can edit the scripts that are provided in the `scripts` directory.
