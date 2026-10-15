@@ -79,7 +79,7 @@ else
 fi
 ```
 
-### Optional: Write a parser to interpret the output of the tool
+### 4. Optional: Write a parser to interpret the output of the tool
 
 If you want to use the options `--json` or `--sarif` or the commands `reparse` and `results2csv` for extracting and collecting the results, adapt the Python script `parser.py` in the tool template `templates/tools/template/`. See the comments there for details.
 Essentially, the parser needs to iterate over the console output and inspect the output files (if configured in `config.yaml`).
