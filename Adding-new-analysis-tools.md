@@ -55,7 +55,7 @@ For an example of the usage of `env` and `envsecret`, see `tools/gptscan/config.
 
 
 ### 3. Provide scripts that execute the tool
-The final step is to provide scripts that execute the tool within the Docker image, as configured in the file `config.yaml` (in the `entrypoint` fields). To simplify the task, you can edit the scripts that are provided in the `scripts` directory.
+The final step before being able to run the tool is to provide scripts that execute the tool within the Docker image, as configured in the file `config.yaml` (in the `entrypoint` fields). To simplify the task, you can edit the scripts that are provided in the `scripts` directory.
 
 Here's the example used to analyse Solidity source code using Mythril:
 
@@ -79,8 +79,36 @@ else
 fi
 ```
 
+### Optional: Write a parser to interpret the output of the tool
+
+If you want to use the options `--json` or `--sarif` or the commands `reparse` and `results2csv` for extracting and collecting the results, adapt the Python script `parser.py` in the tool template `templates/tools/template/`. See the comments there for details.
+Essentially, the parser needs to iterate over the console output and inspect the output files (if configured in `config.yaml`).
+
+```python
+import io, tarfile, sb.parse_utils
+VERSION = "2023/01/20"
+FINDINGS = { ... }
+
+def parse(exit_code, log, output):
+    findings, infos = [], set()
+    errors, fails = sb.parse_utils.errors_fails(exit_code, log) # extract standard errors and fails
+    for line in log:
+        # analyse stdout/stderr of the Docker run
+        ...
+    try:
+        with io.BytesIO(output) as o, tarfile.open(fileobj=o) as tar:
+            # access specific file
+            _contents_of_some_file = tar.extractfile("name_of_some_file").read()
+            # iterate over all files:
+            for f in tar.getmembers():
+                _contents_of_f = tar.extractfile(f).read()
+    except Exception as e:
+        fails.add(f"error parsing results: {e}")
+    return findings, infos, errors, fails
+```
+
 ## Aliases
-To create an alias for your tool, you just need to create a new directory with the alias name and a configuration file with the directory containing all the information. For example, suppose that we already have a tool configured in the folder `tools/mythril-0.23.5`. We can create the alias `mythril` for this tool by creating a new directory `tools/mythril` and with the following `config.yaml` file:
+To create an alias for your tool, you just need to create a new directory with the alias name and a configuration file with the directory containing all the information. For example, suppose that we already have a tool configured in the folder `tools/mythril-0.23.5`. We can create the alias `mythril` for this tool by creating a new directory `tools/mythril` with the following `config.yaml`:
 
 ```
 alias:
